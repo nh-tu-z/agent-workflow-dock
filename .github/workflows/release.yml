@@ -1,0 +1,67 @@
+name: release
+
+# Push a tag like v0.1.0 to build installers for Windows + macOS and publish a GitHub Release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        arch: [x64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Pack
+        shell: pwsh
+        run: ./build/pack-windows.ps1 -Version ("${{ github.ref_name }}".TrimStart('v')) -Arch ${{ matrix.arch }} -Channel win-${{ matrix.arch }}
+        # TODO(M4): add -SignParams / -AzureTrustedSignFile using repository secrets.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: win-${{ matrix.arch }}
+          path: artifacts/releases/win-${{ matrix.arch }}/*
+
+  macos:
+    strategy:
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-latest
+          - arch: x64
+            runner: macos-13
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      # TODO(M4): import Developer ID certificates into a temporary keychain and
+      # run `xcrun notarytool store-credentials` so SIGN_* / NOTARY_PROFILE can be set.
+      - name: Pack
+        run: |
+          chmod +x build/pack-macos.sh
+          ./build/pack-macos.sh "${GITHUB_REF_NAME#v}" ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osx-${{ matrix.arch }}
+          path: artifacts/releases/osx-${{ matrix.arch }}/*
+
+  publish:
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

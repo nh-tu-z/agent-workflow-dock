@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AgentDock.Core/AgentDock.Core.csproj" />
+    <Project Path="src/AgentDock.Gateway/AgentDock.Gateway.csproj" />
+    <Project Path="src/AgentDock.Cli/AgentDock.Cli.csproj" />
+    <Project Path="src/AgentDock.Desktop/AgentDock.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AgentDock.Core.Tests/AgentDock.Core.Tests.csproj" />
+  </Folder>
+  <Folder Name="/build/">
+    <File Path="build/pack-windows.ps1" />
+    <File Path="build/pack-macos.sh" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="README.md" />
+    <File Path="docs/ROADMAP.md" />
+  </Folder>
+</Solution>

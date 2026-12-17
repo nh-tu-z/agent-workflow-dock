@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>AgentDock.Cli</RootNamespace>
+    <!-- Binary name on PATH: `agentdock` -->
+    <AssemblyName>agentdock</AssemblyName>
+    <!-- Distributable as `dotnet pack -p:PackAsTool=true` while keeping native apphost (`agentdock[.exe]`) for publish -->
+    <UseAppHost>true</UseAppHost>
+    <ToolCommandName>agentdock</ToolCommandName>
+    <PackageId>AgentDock.Cli</PackageId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AgentDock.Gateway\AgentDock.Gateway.csproj" />
+  </ItemGroup>
+</Project>

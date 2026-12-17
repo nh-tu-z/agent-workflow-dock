@@ -1,0 +1,55 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AgentDock.Desktop.ViewModels"
+        x:Class="AgentDock.Desktop.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="AgentDock"
+        Icon="/Assets/agentdock.ico"
+        Width="900" Height="600"
+        WindowStartupLocation="CenterScreen">
+  <DockPanel>
+    <Border DockPanel.Dock="Bottom" Padding="12,6" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Right" Text="{Binding Version}" Opacity="0.6" />
+        <TextBlock Text="{Binding StatusMessage}" TextTrimming="CharacterEllipsis" />
+      </DockPanel>
+    </Border>
+
+    <TabControl Margin="12">
+      <TabItem Header="Overview">
+        <StackPanel Spacing="12" Margin="8">
+          <TextBlock Text="Gateway" FontSize="20" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding GatewayStatus}" />
+          <TextBlock Text="{Binding Endpoint, StringFormat='Endpoint: {0}'}" />
+          <Button Content="Start / Stop" Command="{Binding ToggleGatewayCommand}" />
+          <TextBlock Text="{Binding ConfigPath, StringFormat='Config: {0}'}" Opacity="0.7" />
+        </StackPanel>
+      </TabItem>
+
+      <TabItem Header="Providers">
+        <StackPanel Spacing="8" Margin="8">
+          <TextBlock Text="Configured providers" FontSize="20" FontWeight="SemiBold" />
+          <TextBlock Text="Add providers with: agentdock provider add --preset openrouter --key sk-…  (UI editor arrives in M2)" Opacity="0.7" TextWrapping="Wrap" />
+          <ListBox ItemsSource="{Binding Providers}" MinHeight="200" />
+        </StackPanel>
+      </TabItem>
+
+      <TabItem Header="Routing">
+        <StackPanel Spacing="8" Margin="8" MaxWidth="560" HorizontalAlignment="Left">
+          <TextBlock Text="Default route (provider,model)" />
+          <TextBox Text="{Binding DefaultRoute}" PlaceholderText="openrouter,anthropic/claude-sonnet-4.5" />
+          <CheckBox Content="Launch AgentDock at login" IsChecked="{Binding LaunchAtLogin}" />
+          <Button Content="Save" Command="{Binding SaveRoutingCommand}" />
+        </StackPanel>
+      </TabItem>
+
+      <TabItem Header="Agents">
+        <StackPanel Spacing="8" Margin="8">
+          <TextBlock Text="Claude Code" FontSize="20" FontWeight="SemiBold" />
+          <TextBlock Text="Writes ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN into ~/.claude/settings.json (backup kept)." TextWrapping="Wrap" />
+          <Button Content="Apply profile" Command="{Binding ApplyClaudeCodeProfileCommand}" />
+        </StackPanel>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>
